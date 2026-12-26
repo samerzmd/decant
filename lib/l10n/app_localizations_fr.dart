@@ -292,6 +292,52 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String tubeLabel(int position, int count, String colors) {
+    return 'Tube $position sur $count, de bas en haut : $colors.';
+  }
+
+  @override
+  String emptyTubeLabel(int position, int count) {
+    return 'Tube $position sur $count : vide.';
+  }
+
+  @override
+  String get liquidRuby => 'rubis';
+
+  @override
+  String get liquidAmber => 'ambre';
+
+  @override
+  String get liquidCitrine => 'citrine';
+
+  @override
+  String get liquidJade => 'jade';
+
+  @override
+  String get liquidTeal => 'bleu sarcelle';
+
+  @override
+  String get liquidAzure => 'azur';
+
+  @override
+  String get liquidIndigo => 'indigo';
+
+  @override
+  String get liquidViolet => 'violet';
+
+  @override
+  String get liquidMagenta => 'magenta';
+
+  @override
+  String get liquidRose => 'rose';
+
+  @override
+  String get liquidSlate => 'gris ardoise';
+
+  @override
+  String get liquidLime => 'vert citron';
+
+  @override
   String get tutorialTapTitle => 'Touchez le tube lumineux';
 
   @override

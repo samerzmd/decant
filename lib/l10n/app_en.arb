@@ -178,6 +178,43 @@
       }
     }
   },
+  "tubeLabel": "Tube {position} of {count}, bottom to top: {colors}.",
+  "@tubeLabel": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      },
+      "colors": {
+        "type": "String"
+      }
+    }
+  },
+  "emptyTubeLabel": "Tube {position} of {count}: empty.",
+  "@emptyTubeLabel": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "liquidRuby": "Ruby",
+  "liquidAmber": "Amber",
+  "liquidCitrine": "Citrine",
+  "liquidJade": "Jade",
+  "liquidTeal": "Teal",
+  "liquidAzure": "Azure",
+  "liquidIndigo": "Indigo",
+  "liquidViolet": "Violet",
+  "liquidMagenta": "Magenta",
+  "liquidRose": "Rose",
+  "liquidSlate": "Slate",
+  "liquidLime": "Lime",
   "tutorialTapTitle": "Tap the glowing tube",
   "tutorialTapBody": "That picks up the color on top.",
   "tutorialPourTitle": "Now tap the other glowing tube",

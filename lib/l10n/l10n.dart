@@ -6,6 +6,7 @@ import '../logic/daily_challenge.dart';
 import '../models/app_settings.dart';
 import '../models/chapter.dart';
 import '../models/liquid_palette.dart';
+import '../models/tube.dart';
 import 'app_localizations.dart';
 
 export 'app_localizations.dart';
@@ -38,6 +39,27 @@ extension L10nLabels on AppLocalizations {
         LiquidPalette.colorblindSafe => paletteColorblind,
         LiquidPalette.highContrast => highContrast,
       };
+
+  String tubeDescription(Tube tube, int position, int count) {
+    if (tube.isEmpty) return emptyTubeLabel(position, count);
+    // In kLiquidPalette order. The model already stores layers bottom first.
+    final names = [
+      liquidRuby,
+      liquidAmber,
+      liquidCitrine,
+      liquidJade,
+      liquidTeal,
+      liquidAzure,
+      liquidIndigo,
+      liquidViolet,
+      liquidMagenta,
+      liquidRose,
+      liquidSlate,
+      liquidLime,
+    ];
+    final colors = tube.segments.map((id) => names[id]).join(', ');
+    return tubeLabel(position, count, colors);
+  }
 
   /// Language names are always shown in their own language.
   String appLanguageLabel(AppLanguage l) =>

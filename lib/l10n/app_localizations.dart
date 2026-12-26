@@ -594,6 +594,90 @@ abstract class AppLocalizations {
   /// **'{mode} · Stage {stage}'**
   String stageTitle(String mode, int stage);
 
+  /// No description provided for @tubeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tube {position} of {count}, bottom to top: {colors}.'**
+  String tubeLabel(int position, int count, String colors);
+
+  /// No description provided for @emptyTubeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tube {position} of {count}: empty.'**
+  String emptyTubeLabel(int position, int count);
+
+  /// No description provided for @liquidRuby.
+  ///
+  /// In en, this message translates to:
+  /// **'Ruby'**
+  String get liquidRuby;
+
+  /// No description provided for @liquidAmber.
+  ///
+  /// In en, this message translates to:
+  /// **'Amber'**
+  String get liquidAmber;
+
+  /// No description provided for @liquidCitrine.
+  ///
+  /// In en, this message translates to:
+  /// **'Citrine'**
+  String get liquidCitrine;
+
+  /// No description provided for @liquidJade.
+  ///
+  /// In en, this message translates to:
+  /// **'Jade'**
+  String get liquidJade;
+
+  /// No description provided for @liquidTeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Teal'**
+  String get liquidTeal;
+
+  /// No description provided for @liquidAzure.
+  ///
+  /// In en, this message translates to:
+  /// **'Azure'**
+  String get liquidAzure;
+
+  /// No description provided for @liquidIndigo.
+  ///
+  /// In en, this message translates to:
+  /// **'Indigo'**
+  String get liquidIndigo;
+
+  /// No description provided for @liquidViolet.
+  ///
+  /// In en, this message translates to:
+  /// **'Violet'**
+  String get liquidViolet;
+
+  /// No description provided for @liquidMagenta.
+  ///
+  /// In en, this message translates to:
+  /// **'Magenta'**
+  String get liquidMagenta;
+
+  /// No description provided for @liquidRose.
+  ///
+  /// In en, this message translates to:
+  /// **'Rose'**
+  String get liquidRose;
+
+  /// No description provided for @liquidSlate.
+  ///
+  /// In en, this message translates to:
+  /// **'Slate'**
+  String get liquidSlate;
+
+  /// No description provided for @liquidLime.
+  ///
+  /// In en, this message translates to:
+  /// **'Lime'**
+  String get liquidLime;
+
   /// No description provided for @tutorialTapTitle.
   ///
   /// In en, this message translates to:

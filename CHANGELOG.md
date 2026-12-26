@@ -7,6 +7,8 @@ All notable changes to Decant are documented here. The format loosely follows
 ## [Unreleased]
 
 ### Added
+- Screen readers can now identify each tube by position, read its colors
+  from bottom to top, and tell when it is empty or selected.
 - QR codes for player-made levels: Share code now shows the level as a QR
   code, with Send as text alongside, and Create → Enter a code can scan one
   with the camera. The camera is only used while scanning, after you allow

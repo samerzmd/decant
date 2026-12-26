@@ -288,6 +288,52 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String tubeLabel(int position, int count, String colors) {
+    return 'Tube $position of $count, bottom to top: $colors.';
+  }
+
+  @override
+  String emptyTubeLabel(int position, int count) {
+    return 'Tube $position of $count: empty.';
+  }
+
+  @override
+  String get liquidRuby => 'Ruby';
+
+  @override
+  String get liquidAmber => 'Amber';
+
+  @override
+  String get liquidCitrine => 'Citrine';
+
+  @override
+  String get liquidJade => 'Jade';
+
+  @override
+  String get liquidTeal => 'Teal';
+
+  @override
+  String get liquidAzure => 'Azure';
+
+  @override
+  String get liquidIndigo => 'Indigo';
+
+  @override
+  String get liquidViolet => 'Violet';
+
+  @override
+  String get liquidMagenta => 'Magenta';
+
+  @override
+  String get liquidRose => 'Rose';
+
+  @override
+  String get liquidSlate => 'Slate';
+
+  @override
+  String get liquidLime => 'Lime';
+
+  @override
   String get tutorialTapTitle => 'Tap the glowing tube';
 
   @override

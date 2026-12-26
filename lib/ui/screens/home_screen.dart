@@ -322,6 +322,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       offset: Offset(0, bob),
       child: TubeWidget(
         tube: _shelf[i],
+        position: i + 1,
+        tubeCount: _shelf.length,
         width: 48,
         height: 168,
         time: time + i,
