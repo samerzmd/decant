@@ -92,14 +92,16 @@ class _LevelEditorScreenState extends ConsumerState<LevelEditorScreen> {
         _tubes = [for (var t = 0; t < _colors; t++) <int>[]];
       });
 
+  bool _canAdd(int tube) =>
+      _tubes[tube].length < _cap && _countOf(_selected) < _cap;
+
   void _add(int tube) {
-    final t = _tubes[tube];
-    if (t.length >= _cap || _countOf(_selected) >= _cap) {
+    if (!_canAdd(tube)) {
       HapticFeedback.lightImpact();
       return;
     }
     HapticFeedback.selectionClick();
-    setState(() => t.add(_selected));
+    setState(() => _tubes[tube].add(_selected));
   }
 
   void _removeTop(int tube) {
@@ -255,18 +257,19 @@ class _LevelEditorScreenState extends ConsumerState<LevelEditorScreen> {
                         runSpacing: 18,
                         children: [
                           for (var i = 0; i < _tubes.length; i++)
-                            GestureDetector(
+                            TubeWidget(
                               key: ValueKey('editor-tube-$i'),
-                              onLongPress: () => _removeTop(i),
-                              child: TubeWidget(
-                                tube: Tube(capacity: _cap, segments: _tubes[i]),
-                                width: 44,
-                                height: 150,
-                                time: 0,
-                                colorblind: colorblind,
-                                shader: shader,
-                                onTap: () => _add(i),
-                              ),
+                              tube: Tube(capacity: _cap, segments: _tubes[i]),
+                              position: i + 1,
+                              tubeCount: _tubes.length,
+                              width: 44,
+                              height: 150,
+                              time: 0,
+                              colorblind: colorblind,
+                              shader: shader,
+                              canTap: _canAdd(i),
+                              onTap: () => _add(i),
+                              onRemove: () => _removeTop(i),
                             ),
                         ],
                       ),

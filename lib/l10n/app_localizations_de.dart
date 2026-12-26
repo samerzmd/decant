@@ -289,6 +289,52 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String tubeLabel(int position, int count, String colors) {
+    return 'Röhre $position von $count, von unten nach oben: $colors.';
+  }
+
+  @override
+  String emptyTubeLabel(int position, int count) {
+    return 'Röhre $position von $count: leer.';
+  }
+
+  @override
+  String get liquidRuby => 'Rubinrot';
+
+  @override
+  String get liquidAmber => 'Bernstein';
+
+  @override
+  String get liquidCitrine => 'Zitringelb';
+
+  @override
+  String get liquidJade => 'Jadegrün';
+
+  @override
+  String get liquidTeal => 'Blaugrün';
+
+  @override
+  String get liquidAzure => 'Azurblau';
+
+  @override
+  String get liquidIndigo => 'Indigo';
+
+  @override
+  String get liquidViolet => 'Violett';
+
+  @override
+  String get liquidMagenta => 'Magenta';
+
+  @override
+  String get liquidRose => 'Rosa';
+
+  @override
+  String get liquidSlate => 'Schiefergrau';
+
+  @override
+  String get liquidLime => 'Limettengrün';
+
+  @override
   String get tutorialTapTitle => 'Tippe auf die leuchtende Röhre';
 
   @override

@@ -155,6 +155,8 @@ class _GameBoardState extends ConsumerState<GameBoard>
     final children = <Widget>[];
     Widget? source;
     final tubes = session.state.tubes;
+    final playing =
+        session.status == GameStatus.playing && !session.isAnimating;
     for (var i = 0; i < tubes.length; i++) {
       final rect = layout.rects[i];
       final isSource = i == sourceIndex;
@@ -167,6 +169,9 @@ class _GameBoardState extends ConsumerState<GameBoard>
         height: rect.height,
         child: TubeWidget(
           tube: tubes[i],
+          position: i + 1,
+          tubeCount: tubes.length,
+          canTap: playing && (session.selected != null || !tubes[i].isEmpty),
           width: rect.width,
           height: rect.height,
           time: time,

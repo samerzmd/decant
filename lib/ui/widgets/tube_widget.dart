@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n.dart';
 import '../../models/tube.dart';
 import '../painters/glass_shaders.dart';
 import '../painters/tube_painter.dart';
@@ -9,6 +10,13 @@ import '../painters/tube_painter.dart';
 /// All game logic lives in the controller; this just reports taps.
 class TubeWidget extends StatefulWidget {
   final Tube tube;
+  final int position;
+  final int tubeCount;
+
+  /// Whether to offer the tap action. Physical taps still reach the original
+  /// handler so the editor can give feedback on an invalid add.
+  final bool canTap;
+
   final double width;
   final double height;
   final double time;
@@ -44,6 +52,9 @@ class TubeWidget extends StatefulWidget {
   final GlassShaders? shader;
   final VoidCallback onTap;
 
+  /// In the level editor a long press removes the top layer.
+  final VoidCallback? onRemove;
+
   const TubeWidget({
     super.key,
     required this.tube,
@@ -52,6 +63,10 @@ class TubeWidget extends StatefulWidget {
     required this.time,
     required this.colorblind,
     required this.onTap,
+    this.position = 1,
+    this.tubeCount = 1,
+    this.canTap = true,
+    this.onRemove,
     this.selected = false,
     this.hintSource = false,
     this.hintTarget = false,
@@ -78,6 +93,10 @@ class _TubeWidgetState extends State<TubeWidget> {
   /// This tube's offscreen liquid image, reused while the liquid is still.
   final _layer = LiquidLayerCache();
 
+  // Bubbles rebuild the board every frame, but the description rarely changes.
+  (AppLocalizations, Tube, int, int)? _labelKey;
+  late String _label;
+
   @override
   void dispose() {
     _layer.dispose();
@@ -89,9 +108,10 @@ class _TubeWidgetState extends State<TubeWidget> {
     final dpr = MediaQuery.maybeDevicePixelRatioOf(context) ??
         View.maybeOf(context)?.devicePixelRatio ??
         1.0;
-    return GestureDetector(
+    final gesture = GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: widget.onTap,
+      onLongPress: widget.onRemove,
       child: Transform.translate(
         offset: widget.offset,
         child: AnimatedSlide(
@@ -129,6 +149,25 @@ class _TubeWidgetState extends State<TubeWidget> {
           ),
         ),
       ),
+    );
+    final l = context.l10n;
+    final key = (l, widget.tube, widget.position, widget.tubeCount);
+    if (key != _labelKey) {
+      _labelKey = key;
+      _label =
+          l.tubeDescription(widget.tube, widget.position, widget.tubeCount);
+    }
+    final remove = widget.tube.isEmpty ? null : widget.onRemove;
+    return Semantics(
+      container: true,
+      label: _label,
+      button: true,
+      selected: widget.selected,
+      enabled: widget.canTap || remove != null,
+      excludeSemantics: true,
+      onTap: widget.canTap ? widget.onTap : null,
+      onLongPress: remove,
+      child: gesture,
     );
   }
 }
